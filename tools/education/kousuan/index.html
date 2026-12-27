@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>小学生口算练习生成器_一至六年级口算题在线生成可打印 - 学习乐园</title>
+<meta name="description" content="免费小学生口算练习生成器：一至六年级可选，加减乘除混合出题，难度与题量自由设置，答案可显示隐藏，支持A4打印练习纸，带姓名日期用时得分栏，适合家长陪练和老师布置作业。">
+<meta name="keywords" content="口算练习生成器,小学生口算题,口算题打印,一至六年级口算,数学口算练习">
+<style>
+:root{--blue:#2563eb;--blue-d:#1d4ed8;--ink:#1f2937;--muted:#6b7280;--line:#e5e7eb;--bg:#f6f8fc;--card:#fff;--accent:#f59e0b}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Noto Sans CJK SC","PingFang SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);line-height:1.7}
+a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+header.site{background:#fff;border-bottom:1px solid var(--line)}
+.wrap{max-width:960px;margin:0 auto;padding:0 16px}
+.site .wrap{display:flex;align-items:center;gap:20px;padding-top:12px;padding-bottom:12px;flex-wrap:wrap}
+.logo{font-size:22px;font-weight:700;color:var(--ink)}
+nav.main{display:flex;gap:16px;flex-wrap:wrap;font-size:15px}
+.hero{padding:28px 0 8px}
+h1{font-size:28px;margin:0 0 8px;line-height:1.35}
+.lead{color:var(--muted);margin:0 0 20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:20px;box-shadow:0 1px 3px rgba(16,24,40,.05)}
+.controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px}
+label.f{display:block;font-size:14px;font-weight:600;margin-bottom:6px}
+select,input[type=number]{width:100%;padding:10px;border:1px solid #d1d5db;border-radius:8px;font-size:16px;background:#fff;font-family:inherit}
+.check{display:flex;align-items:center;gap:8px;font-size:15px;padding-top:28px}
+.check input{width:18px;height:18px}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+button{border:0;border-radius:9px;padding:11px 20px;font-size:16px;cursor:pointer;font-family:inherit;font-weight:600}
+.btn-primary{background:var(--blue);color:#fff}.btn-primary:hover{background:var(--blue-d)}
+.btn-ghost{background:#eef2ff;color:var(--blue-d)}
+.btn-warm{background:var(--accent);color:#fff}
+.sheet-head{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 24px;border-bottom:2px solid var(--ink);padding-bottom:10px;margin-bottom:16px;font-size:15px}
+.sheet-title{font-size:20px;font-weight:700;width:100%;text-align:center;margin-bottom:4px}
+.problems{display:grid;grid-template-columns:repeat(4,1fr);gap:14px 18px;font-size:19px}
+.problem{white-space:nowrap;padding:4px 0}
+.problem .no{color:var(--muted);font-size:14px;margin-right:6px}
+.answer{color:#dc2626;font-weight:700;visibility:hidden}
+body.show-answers .answer{visibility:visible}
+h2{font-size:21px;margin:26px 0 10px}
+h3{font-size:17px;margin:18px 0 6px}
+.faq p{margin:4px 0 12px;color:#374151}
+footer.site{background:#fff;border-top:1px solid var(--line);padding:22px 0;color:var(--muted);font-size:14px;margin-top:10px}
+@media(max-width:640px){h1{font-size:23px}.problems{grid-template-columns:repeat(2,1fr);font-size:18px}.check{padding-top:0}}
+@media print{
+  body{background:#fff}
+  header.site,.hero,.controls-card,.info,footer.site,.btns{display:none!important}
+  .wrap{max-width:none;padding:0}
+  .card{border:0;box-shadow:none;padding:0;margin:0}
+  .problems{grid-template-columns:repeat(4,1fr);font-size:17px;gap:16px 20px}
+  .answer{visibility:hidden!important}
+  body.print-answers .answer{visibility:visible!important}
+  @page{size:A4;margin:15mm}
+}
+</style>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="logo" href="https://www.xuexizoo.com/">学习乐园</a>
+  <nav class="main">
+    <a href="https://www.xuexizoo.com/">首页</a>
+    <a href="https://www.xuexizoo.com/article/category/primary">小学学习</a>
+    <a href="https://www.xuexizoo.com/article/category/methods">学习方法</a>
+    <a href="https://www.xuexizoo.com/article/category/parents">家长指南</a>
+  </nav>
+</div></header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>小学生口算练习生成器</h1>
+    <p class="lead">一至六年级口算题在线生成：选年级、运算类型、难度和题量，一键出题，答案可显示或隐藏，支持 A4 打印成练习纸。每天 5 分钟，计算速度和准确率一起练。</p>
+  </section>
+
+  <section class="card controls-card" aria-label="出题设置">
+    <div class="controls">
+      <div><label class="f" for="grade">年级</label>
+        <select id="grade">
+          <option value="1">一年级</option><option value="2">二年级</option>
+          <option value="3" selected>三年级</option><option value="4">四年级</option>
+          <option value="5">五年级</option><option value="6">六年级</option>
+        </select></div>
+      <div><label class="f" for="ops">运算类型</label>
+        <select id="ops">
+          <option value="add">加法</option><option value="sub">减法</option>
+          <option value="addsub" selected>加减混合</option><option value="mul">乘法</option>
+          <option value="div">除法</option><option value="all">加减乘除混合</option>
+        </select></div>
+      <div><label class="f" for="range">难度（数值范围）</label>
+        <select id="range">
+          <option value="10">10 以内</option><option value="20">20 以内</option>
+          <option value="100" selected>100 以内</option><option value="1000">1000 以内</option>
+        </select></div>
+      <div><label class="f" for="count">题量</label>
+        <select id="count">
+          <option value="20">20 题</option><option value="40" selected>40 题</option>
+          <option value="60">60 题</option><option value="100">100 题</option>
+        </select></div>
+      <div class="check"><input type="checkbox" id="allowNegative"><label for="allowNegative">减法允许负数结果</label></div>
+    </div>
+    <div class="btns">
+      <button class="btn-primary" id="btnGenerate" type="button">生成题目</button>
+      <button class="btn-ghost" id="btnAnswers" type="button">显示答案</button>
+      <button class="btn-warm" id="btnPrint" type="button">打印练习纸</button>
+      <button class="btn-ghost" id="btnPrintAnswers" type="button">打印答案版</button>
+    </div>
+  </section>
+
+  <section class="card" id="sheet" aria-label="口算练习纸">
+    <div class="sheet-head">
+      <div class="sheet-title" id="sheetTitle">口算练习</div>
+      <span>姓名：____________</span><span>日期：____________</span>
+      <span>用时：______ 分 ______ 秒</span><span>得分：______ / <span id="scoreTotal">40</span></span>
+    </div>
+    <div class="problems" id="problems"></div>
+  </section>
+
+  <section class="info">
+    <h2>工具说明</h2>
+    <p>本工具按小学数学计算训练的常见进度出题：低年级以 10 以内、20 以内加减法为主，中年级加入表内乘除法和 100 以内加减，高年级可练 1000 以内加减与乘除混合。选择年级后会自动匹配推荐难度，也可以手动改数值范围。除法题目保证整除，减法默认不出现负数（勾选后可练负数结果，适合六年级衔接初中）。每次点击“生成题目”都会重新随机出题，打印时只输出练习纸区域，A4 排版，带姓名、日期、用时和得分栏，方便记录进步。</p>
+    <h2>适用人群</h2>
+    <p>适合一至六年级学生日常计算练习、寒暑假保持手感，家长陪练计时打分，以及老师快速生成课堂小测和家庭作业。建议每天固定 20-40 题、计时完成，错题抄到错题本，第二天先重做错题再做新题。</p>
+    <h2>相关栏目</h2>
+    <p>更多练习方法见 <a href="https://www.xuexizoo.com/article/category/primary">小学学习</a>、<a href="https://www.xuexizoo.com/article/category/methods">学习方法</a> 和 <a href="https://www.xuexizoo.com/article/category/parents">家长指南</a>，或回到 <a href="https://www.xuexizoo.com/">学习乐园首页</a>。</p>
+    <h2>常见问题</h2>
+    <div class="faq">
+      <h3>口算练习每天做多少题合适？</h3>
+      <p>低年级每天 20 题约 3-5 分钟，中高年级 40 题约 5-8 分钟。关键是天天练、计时练，先保证准确率再提速度。</p>
+      <h3>打印时答案会一起打出来吗？</h3>
+      <p>默认打印不带答案。需要批改对照时，点“打印答案版”，或先点“显示答案”在屏幕上核对。</p>
+      <h3>题目会重复吗？</h3>
+      <p>同一份练习内尽量不重复；题量大、范围小时可能有个别重复，重新生成即可换一套。</p>
+      <h3>除法题为什么都是整除？</h3>
+      <p>小学阶段口算除法以整除为主，本工具生成的除法均为整除，不出现余数和小数。</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site"><div class="wrap">学习乐园 · K12 学习资料与学习方法分享 · <a href="https://www.xuexizoo.com/">www.xuexizoo.com</a></div></footer>
+
+<script>
+/*__LOGIC_START__*/
+function randInt(min,max){return Math.floor(Math.random()*(max-min+1))+min;}
+function opsPool(mode){
+  if(mode==='add')return['+']; if(mode==='sub')return['-'];
+  if(mode==='mul')return['×']; if(mode==='div')return['÷'];
+  if(mode==='addsub')return['+','-'];
+  return['+','-','×','÷'];
+}
+function makeProblem(op,range,allowNegative){
+  var a,b,ans;
+  if(op==='+'){a=randInt(1,range);b=randInt(1,range);ans=a+b;}
+  else if(op==='-'){a=randInt(1,range);b=randInt(1,range);
+    if(!allowNegative&&b>a){var t=a;a=b;b=t;} ans=a-b;}
+  else if(op==='×'){var mf=range<=20?9:(range<=100?12:99);
+    a=randInt(2,mf);b=randInt(2,mf);ans=a*b;}
+  else{var mq=range<=20?9:(range<=100?12:99);
+    b=randInt(2,mq);ans=randInt(2,mq);a=b*ans;}
+  return{a:a,op:op,b:b,ans:ans,text:a+' '+op+' '+b+' ='};
+}
+function generateProblems(opts){
+  var pool=opsPool(opts.mode),out=[],seen={},guard=0;
+  while(out.length<opts.count&&guard<opts.count*50){
+    guard++;
+    var op=pool[randInt(0,pool.length-1)];
+    var p=makeProblem(op,opts.range,opts.allowNegative);
+    if(seen[p.text])continue;
+    seen[p.text]=1;out.push(p);
+  }
+  while(out.length<opts.count){ /* 范围太小时允许重复补足 */
+    out.push(makeProblem(pool[randInt(0,pool.length-1)],opts.range,opts.allowNegative));
+  }
+  return out;
+}
+/*__LOGIC_END__*/
+
+var GRADE_PRESET={1:{range:20,mode:'addsub'},2:{range:100,mode:'addsub'},
+  3:{range:100,mode:'all'},4:{range:1000,mode:'all'},
+  5:{range:1000,mode:'all'},6:{range:1000,mode:'all'}};
+var GRADE_NAME={1:'一年级',2:'二年级',3:'三年级',4:'四年级',5:'五年级',6:'六年级'};
+function el(id){return document.getElementById(id);}
+function render(){
+  var grade=+el('grade').value,mode=el('ops').value,
+      range=+el('range').value,count=+el('count').value,
+      allowNegative=el('allowNegative').checked;
+  var list=generateProblems({mode:mode,range:range,count:count,allowNegative:allowNegative});
+  el('problems').innerHTML=list.map(function(p,i){
+    return '<div class="problem"><span class="no">'+(i+1)+'.</span>'+p.text+
+      ' <span class="answer">'+p.ans+'</span></div>';
+  }).join('');
+  el('sheetTitle').textContent=GRADE_NAME[grade]+'口算练习（'+range+' 以内 · '+count+' 题）';
+  el('scoreTotal').textContent=count;
+}
+el('grade').addEventListener('change',function(){
+  var p=GRADE_PRESET[+this.value];
+  el('range').value=String(p.range);el('ops').value=p.mode;render();
+});
+['ops','range','count','allowNegative'].forEach(function(id){
+  el(id).addEventListener('change',render);
+});
+el('btnGenerate').addEventListener('click',render);
+el('btnAnswers').addEventListener('click',function(){
+  var on=document.body.classList.toggle('show-answers');
+  this.textContent=on?'隐藏答案':'显示答案';
+});
+el('btnPrint').addEventListener('click',function(){
+  document.body.classList.remove('print-answers');window.print();
+});
+el('btnPrintAnswers').addEventListener('click',function(){
+  document.body.classList.add('print-answers');window.print();
+});
+render();
+</script>
+</body>
+</html>
