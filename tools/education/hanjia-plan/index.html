@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>寒假学习计划生成器_小学生初中生寒假每日安排表可打印打卡 - 学习乐园</title>
+<meta name="description" content="免费寒假学习计划生成器：选年级、寒假天数、每天学习时长和重点科目，一键生成每日安排表，语文数学英语阅读运动练字合理分配，带休息和打卡勾选框，支持打印贴墙执行。">
+<meta name="keywords" content="寒假学习计划,寒假计划表,寒假每日安排,小学生寒假计划,寒假打卡表">
+<style>
+:root{--blue:#2563eb;--blue-d:#1d4ed8;--ink:#1f2937;--muted:#6b7280;--line:#e5e7eb;--bg:#f6f8fc;--card:#fff;--accent:#f59e0b}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Noto Sans CJK SC","PingFang SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);line-height:1.7}
+a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+header.site{background:#fff;border-bottom:1px solid var(--line)}
+.wrap{max-width:960px;margin:0 auto;padding:0 16px}
+.site .wrap{display:flex;align-items:center;gap:20px;padding-top:12px;padding-bottom:12px;flex-wrap:wrap}
+.logo{font-size:22px;font-weight:700;color:var(--ink)}
+nav.main{display:flex;gap:16px;flex-wrap:wrap;font-size:15px}
+.hero{padding:28px 0 8px}
+h1{font-size:28px;margin:0 0 8px;line-height:1.35}
+.lead{color:var(--muted);margin:0 0 20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:20px;box-shadow:0 1px 3px rgba(16,24,40,.05)}
+.controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px}
+label.f{display:block;font-size:14px;font-weight:600;margin-bottom:6px}
+select,input[type=number],input[type=date]{width:100%;padding:10px;border:1px solid #d1d5db;border-radius:8px;font-size:16px;background:#fff;font-family:inherit}
+.subjects{display:flex;gap:14px;flex-wrap:wrap;padding-top:8px}
+.subjects label{display:flex;align-items:center;gap:6px;font-size:15px}
+.subjects input{width:18px;height:18px}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+button{border:0;border-radius:9px;padding:11px 20px;font-size:16px;cursor:pointer;font-family:inherit;font-weight:600}
+.btn-primary{background:var(--blue);color:#fff}.btn-primary:hover{background:var(--blue-d)}
+.btn-warm{background:var(--accent);color:#fff}
+.summary{background:#eef2ff;border-radius:10px;padding:12px 16px;font-size:15px;margin-bottom:16px}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th,td{border:1px solid var(--line);padding:8px 10px;vertical-align:top;text-align:left}
+th{background:#f3f6fd;white-space:nowrap}
+td.day{white-space:nowrap;font-weight:600}
+td.check{width:64px;text-align:center}
+td.check input{width:20px;height:20px}
+.block{margin-bottom:3px}
+.block b{color:var(--blue-d);font-weight:600}
+.rest{color:var(--muted)}
+h2{font-size:21px;margin:26px 0 10px}
+h3{font-size:17px;margin:18px 0 6px}
+.faq p{margin:4px 0 12px;color:#374151}
+footer.site{background:#fff;border-top:1px solid var(--line);padding:22px 0;color:var(--muted);font-size:14px;margin-top:10px}
+.table-scroll{overflow-x:auto}
+@media(max-width:640px){h1{font-size:23px}table{font-size:13.5px}th,td{padding:6px}}
+@media print{
+  body{background:#fff}
+  header.site,.hero,.controls-card,.info,footer.site{display:none!important}
+  .wrap{max-width:none;padding:0}
+  .card{border:0;box-shadow:none;padding:0;margin:0}
+  table{font-size:12px}
+  tr{page-break-inside:avoid}
+  @page{size:A4;margin:12mm}
+}
+</style>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="logo" href="https://www.xuexizoo.com/">学习乐园</a>
+  <nav class="main">
+    <a href="https://www.xuexizoo.com/">首页</a>
+    <a href="https://www.xuexizoo.com/article/category/primary">小学学习</a>
+    <a href="https://www.xuexizoo.com/article/category/middle">初中学习</a>
+    <a href="https://www.xuexizoo.com/article/category/methods">学习方法</a>
+    <a href="https://www.xuexizoo.com/article/category/parents">家长指南</a>
+  </nav>
+</div></header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>寒假学习计划生成器</h1>
+    <p class="lead">选年级、寒假天数、每天学习时长和重点科目，一键生成每日安排表：语文、数学、英语按重点分配，阅读、练字、运动天天有，学习块之间留休息。打印出来贴墙上，每天完成打勾。</p>
+  </section>
+
+  <section class="card controls-card" aria-label="计划设置">
+    <div class="controls">
+      <div><label class="f" for="grade">年级</label>
+        <select id="grade">
+          <option value="1">一年级</option><option value="2">二年级</option>
+          <option value="3" selected>三年级</option><option value="4">四年级</option>
+          <option value="5">五年级</option><option value="6">六年级</option>
+          <option value="7">初一</option><option value="8">初二</option>
+          <option value="9">初三</option><option value="10">高一</option>
+          <option value="11">高二</option><option value="12">高三</option>
+        </select></div>
+      <div><label class="f" for="days">寒假天数（7-45 天）</label>
+        <input type="number" id="days" min="7" max="45" value="25"></div>
+      <div><label class="f" for="startDate">开始日期</label>
+        <input type="date" id="startDate"></div>
+      <div><label class="f" for="hours">每天学习时长</label>
+        <select id="hours">
+          <option value="60">1 小时（低年级）</option>
+          <option value="90">1.5 小时</option>
+          <option value="120" selected>2 小时</option>
+          <option value="180">3 小时</option>
+          <option value="240">4 小时（高年级）</option>
+          <option value="300">5 小时（毕业班）</option>
+        </select></div>
+      <div><label class="f">重点科目（可多选）</label>
+        <div class="subjects">
+          <label><input type="checkbox" class="subj" value="语文" checked>语文</label>
+          <label><input type="checkbox" class="subj" value="数学" checked>数学</label>
+          <label><input type="checkbox" class="subj" value="英语" checked>英语</label>
+        </div></div>
+    </div>
+    <div class="btns">
+      <button class="btn-primary" id="btnGenerate" type="button">生成计划表</button>
+      <button class="btn-warm" id="btnPrint" type="button">打印计划表</button>
+    </div>
+  </section>
+
+  <section class="card" aria-label="寒假计划表">
+    <div class="summary" id="summary"></div>
+    <div class="table-scroll"><table>
+      <thead><tr><th>日期</th><th>上午安排</th><th>下午安排</th><th>打卡</th></tr></thead>
+      <tbody id="planBody"></tbody>
+    </table></div>
+  </section>
+
+  <section class="info">
+    <h2>工具说明</h2>
+    <p>计划按“复习巩固 → 专题突破 → 预习新课”的寒假节奏自动分段：前三分之一以复习上学期和订正错题为主，中间做重点科目专题训练，后三分之一预习下学期前两单元。每天的学习时长按重点科目优先分配，阅读和练字固定保留，运动单独安排 30 分钟不占学习时长；每个学习块 25-45 分钟，块间休息 10 分钟，避免久坐。每 7 天安排 1 天轻量日，只保留阅读、运动和错题回顾，防止假期后半程疲倦放弃。</p>
+    <h2>适用人群</h2>
+    <p>适合小学到高中学生制定寒假（也适用于暑假）学习安排，家长与孩子一起商量后打印贴墙，每天完成打勾、每周复盘一次。低年级建议每天 1-1.5 小时，高年级 3-4 小时，毕业班可到 5 小时；时长宁可保守，保证天天完成比偶尔突击更有效。</p>
+    <h2>相关栏目</h2>
+    <p>更多假期学习方法见 <a href="https://www.xuexizoo.com/article/category/methods">学习方法</a>、<a href="https://www.xuexizoo.com/article/category/parents">家长指南</a> 和 <a href="https://www.xuexizoo.com/article/category/primary">小学学习</a>，或回到 <a href="https://www.xuexizoo.com/">学习乐园首页</a>。</p>
+    <h2>常见问题</h2>
+    <div class="faq">
+      <h3>寒假每天学多久合适？</h3>
+      <p>一二年级 1 小时左右，三四年级 1.5-2 小时，五六年级 2-3 小时，初中 3-4 小时。阅读和运动不算在内，天天坚持比单日学很久更重要。</p>
+      <h3>计划执行不下去怎么办？</h3>
+      <p>先把时长调低一档再生成，连续打卡 7 天后再加量。轻量日和休息块不要取消，它们是坚持下去的关键。</p>
+      <h3>重点科目只选一科可以吗？</h3>
+      <p>可以。只选一科时该科占大头，其余时间给阅读、练字和错题整理，适合单科补弱。</p>
+      <h3>暑假能用这个工具吗？</h3>
+      <p>能。天数上限 45 天，暑假可分两次生成，或把天数设为实际执行天数。</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site"><div class="wrap">学习乐园 · K12 学习资料与学习方法分享 · <a href="https://www.xuexizoo.com/">www.xuexizoo.com</a></div></footer>
+
+<script>
+/*__LOGIC_START__*/
+var TASKS={
+  '语文':{review:'复习上学期生字词与课文背诵，听写一课',topic:'阅读理解专项：做一篇并订正，摘抄好句',preview:'预习下学期新课文，标出生字词并朗读'},
+  '数学':{review:'订正上学期错题本，口算/计算练习一页',topic:'应用题专题训练，写清解题步骤',preview:'预习下学期新单元例题，做课后基础题'},
+  '英语':{review:'复习上学期单词表，朗读课文一遍',topic:'听力+阅读各一篇，生词记入单词本',preview:'预习下学期新单词，跟读录音模仿发音'}
+};
+function phaseOf(dayIndex,totalDays){
+  var r=dayIndex/totalDays;
+  return r<1/3?'review':(r<2/3?'topic':'preview');
+}
+function allocate(totalMinutes,subjects){
+  /* 阅读20分钟、练字15分钟固定（时长不足时等比缩减），其余给重点科目 */
+  var reading=Math.min(20,Math.round(totalMinutes*0.18));
+  var writing=Math.min(15,Math.round(totalMinutes*0.12));
+  var rest=totalMinutes-reading-writing;
+  var per=Math.floor(rest/subjects.length/5)*5;
+  var alloc=subjects.map(function(s,i){
+    return{subject:s,minutes:i===0?rest-per*(subjects.length-1):per};
+  });
+  alloc.push({subject:'阅读',minutes:reading});
+  alloc.push({subject:'练字',minutes:writing});
+  return alloc;
+}
+function fmtTime(mins){
+  var h=Math.floor(mins/60),m=mins%60;
+  return (h<10?'0':'')+h+':'+(m<10?'0':'')+m;
+}
+function buildDay(dayIndex,totalDays,totalMinutes,subjects){
+  var light=(dayIndex%7===6); /* 每7天1个轻量日 */
+  var phase=phaseOf(dayIndex,totalDays);
+  if(light){
+    return{light:true,phase:phase,blocks:[
+      {subject:'阅读',minutes:30,task:'自由阅读喜欢的书，记录一句话感想',start:9*60},
+      {subject:'错题回顾',minutes:20,task:'翻看本周错题，只看不做新题',start:9*60+40},
+      {subject:'运动',minutes:40,task:'户外活动/球类/跳绳，自由玩耍',start:15*60}
+    ]};
+  }
+  var alloc=allocate(totalMinutes,subjects);
+  /* 当日第一重点轮换，避免每天同一科排最前 */
+  var rot=dayIndex%subjects.length;
+  var head=alloc.slice(0,subjects.length),tail=alloc.slice(subjects.length);
+  head=head.slice(rot).concat(head.slice(0,rot));
+  var ordered=head.concat(tail);
+  var blocks=[],cursor=9*60; /* 上午9点开始 */
+  ordered.forEach(function(item,i){
+    var task=item.subject==='阅读'?'课外阅读，摘抄好词好句':
+      item.subject==='练字'?'练字一页，坐姿握笔端正':
+      TASKS[item.subject][phase];
+    blocks.push({subject:item.subject,minutes:item.minutes,task:task,start:cursor});
+    cursor+=item.minutes;
+    if(i<ordered.length-1)cursor+=10; /* 块间休息10分钟 */
+    if(cursor>=11*60+30&&cursor<14*60)cursor=14*60; /* 午休到14点 */
+  });
+  blocks.push({subject:'运动',minutes:30,task:'跳绳/跑步/球类，出汗为宜',start:16*60+30});
+  return{light:false,phase:phase,blocks:blocks};
+}
+function buildPlan(opts){
+  var days=[];
+  for(var i=0;i<opts.days;i++){
+    days.push(buildDay(i,opts.days,opts.minutes,opts.subjects));
+  }
+  return days;
+}
+/*__LOGIC_END__*/
+
+var GRADE_NAME={1:'一年级',2:'二年级',3:'三年级',4:'四年级',5:'五年级',6:'六年级',
+  7:'初一',8:'初二',9:'初三',10:'高一',11:'高二',12:'高三'};
+var PHASE_NAME={review:'复习巩固期',topic:'专题突破期',preview:'预习新课期'};
+function el(id){return document.getElementById(id);}
+function blockHtml(b){
+  return '<div class="block"><b>'+fmtTime(b.start)+'</b> '+b.subject+
+    '（'+b.minutes+'分钟）：'+b.task+'</div>';
+}
+function render(){
+  var grade=+el('grade').value;
+  var days=Math.max(7,Math.min(45,+el('days').value||25));
+  el('days').value=days;
+  var minutes=+el('hours').value;
+  var subjects=[].slice.call(document.querySelectorAll('.subj:checked'))
+    .map(function(c){return c.value;});
+  if(!subjects.length){subjects=['数学'];}
+  var startVal=el('startDate').value;
+  var start=startVal?new Date(startVal+'T00:00:00'):new Date();
+  var plan=buildPlan({days:days,minutes:minutes,subjects:subjects});
+  var week=['日','一','二','三','四','五','六'];
+  el('planBody').innerHTML=plan.map(function(day,i){
+    var d=new Date(start.getTime()+i*86400000);
+    var dateStr=(d.getMonth()+1)+'月'+d.getDate()+'日 周'+week[d.getDay()];
+    var morning=day.blocks.filter(function(b){return b.start<12*60;});
+    var afternoon=day.blocks.filter(function(b){return b.start>=12*60;});
+    return '<tr><td class="day">第'+(i+1)+'天<br>'+dateStr+'<br>'+
+      '<span class="rest">'+(day.light?'轻量日':PHASE_NAME[day.phase])+'</span></td>'+
+      '<td>'+morning.map(blockHtml).join('')+'</td>'+
+      '<td>'+afternoon.map(blockHtml).join('')+'</td>'+
+      '<td class="check"><input type="checkbox" aria-label="第'+(i+1)+'天打卡"></td></tr>';
+  }).join('');
+  el('summary').textContent=GRADE_NAME[grade]+'寒假计划：共 '+days+' 天，每天学习 '+
+    (minutes/60)+' 小时（重点：'+subjects.join('、')+'），另含运动30分钟；'+
+    '前段复习巩固、中段专题突破、后段预习新课，每7天1个轻量日。';
+}
+(function init(){
+  var t=new Date(Date.now()+86400000);
+  el('startDate').value=t.toISOString().slice(0,10);
+  ['grade','days','startDate','hours'].forEach(function(id){
+    el(id).addEventListener('change',render);
+  });
+  [].forEach.call(document.querySelectorAll('.subj'),function(c){
+    c.addEventListener('change',render);
+  });
+  el('btnGenerate').addEventListener('click',render);
+  el('btnPrint').addEventListener('click',function(){window.print();});
+  render();
+})();
+</script>
+</body>
+</html>
